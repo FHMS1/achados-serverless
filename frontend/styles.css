@@ -19,7 +19,7 @@
   --fonte-dados: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --texto-base: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
-  --texto-titulo: clamp(2.1rem, 1.2rem + 4.6vw, 4.25rem);
+  --texto-titulo: clamp(2.1rem, 1rem + 5.2vw, 5.5rem);
   --espaco-secao: clamp(2.5rem, 1.5rem + 4vw, 5rem);
 
   --duracao-rapida: 150ms;
@@ -98,7 +98,7 @@ h1 {
   font-size: var(--texto-titulo);
   line-height: 1.02;
   letter-spacing: -.02em;
-  max-width: 16ch;
+  max-width: 22ch;
   text-wrap: balance;
 }
 h1 em { font-style: italic; color: var(--destaque); }
