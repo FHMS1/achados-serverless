@@ -3,161 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5efe2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a2033" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Achou ou perdeu algo no bairro? Registre e veja o que está esperando pelo dono.">
   <title>Achados e Perdidos do Bairro</title>
-  <style>
-    :root {
-      --fundo: #1f2a44;
-      --cartao: #f6f1e4;
-      --cartao-escuro: #e9e1cb;
-      --tinta: #1b1b1b;
-      --tinta-suave: #5c5a52;
-      --etiqueta: #f2b705;
-      --etiqueta-hover: #d99f00;
-      --furo: #1f2a44;
-      --erro-fundo: #fde4e1;
-      --erro-borda: #c0392b;
-      --fonte-titulo: "Arial Black", "Helvetica Neue", Impact, sans-serif;
-      --fonte-texto: "Helvetica Neue", Arial, sans-serif;
-      --fonte-marca: "Courier New", Courier, monospace;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--fundo);
-      color: var(--tinta);
-      font-family: var(--fonte-texto);
-      line-height: 1.5;
-    }
-    main {
-      max-width: 42rem;
-      margin: 0 auto;
-      padding: 3rem 1.25rem 4rem;
-    }
-    h1 {
-      font-family: var(--fonte-titulo);
-      font-size: clamp(2.2rem, 1.2rem + 5vw, 4rem);
-      line-height: .98;
-      margin: 0 0 .5rem;
-      color: var(--etiqueta);
-      text-transform: uppercase;
-    }
-    .sub { margin: 0 0 2.5rem; color: var(--cartao-escuro); }
-    h2 {
-      font-family: var(--fonte-marca);
-      font-size: .85rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      margin: 0 0 .75rem;
-      color: var(--cartao-escuro);
-    }
-    form {
-      position: relative;
-      background: var(--cartao);
-      padding: 1.5rem 1.25rem 1.5rem 3rem;
-      margin-bottom: 1rem;
-      display: grid;
-      gap: 1rem;
-      border-radius: .25rem .25rem .25rem 1.25rem;
-      box-shadow: 0 .5rem 0 rgba(0, 0, 0, .25);
-    }
-    form::before {
-      content: "";
-      position: absolute;
-      left: 1rem;
-      top: 1.25rem;
-      width: .9rem;
-      height: .9rem;
-      border-radius: 50%;
-      background: var(--furo);
-    }
-    label { display: grid; gap: .3rem; font-size: .85rem; color: var(--tinta-suave); }
-    input {
-      font: inherit;
-      font-size: 1rem;
-      color: var(--tinta);
-      background: #fff;
-      border: 2px solid var(--tinta);
-      padding: .6rem .7rem;
-    }
-    input:focus-visible, button:focus-visible {
-      outline: 3px solid var(--etiqueta);
-      outline-offset: 2px;
-    }
-    button {
-      font: inherit;
-      font-weight: 700;
-      justify-self: start;
-      color: var(--tinta);
-      background: var(--etiqueta);
-      border: 2px solid var(--tinta);
-      padding: .65rem 1.4rem;
-      cursor: pointer;
-      transition: background-color 150ms, transform 150ms;
-    }
-    button:hover { background: var(--etiqueta-hover); }
-    button:active { transform: translateY(1px); }
-    button:disabled { opacity: .6; cursor: progress; }
-    #erro {
-      background: var(--erro-fundo);
-      border: 2px solid var(--erro-borda);
-      border-left-width: .5rem;
-      padding: .75rem 1rem;
-      margin: 0 0 2rem;
-      overflow-wrap: anywhere;
-    }
-    #erro[hidden], #vazio[hidden] { display: none; }
-    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
-    li {
-      display: grid;
-      gap: .1rem;
-      background: var(--cartao);
-      padding: .8rem 1rem .8rem 1.25rem;
-      border-left: .6rem solid var(--etiqueta);
-    }
-    .achado-oque { font-family: var(--fonte-titulo); font-size: 1.1rem; }
-    .achado-onde { color: var(--tinta-suave); font-family: var(--fonte-marca); font-size: .9rem; }
-    .acoes, .achado-acoes { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .achado-acoes { margin-top: .4rem; }
-    button.secundario, button.devolvido, button.editar {
-      font-size: .85rem;
-      padding: .3rem .8rem;
-      background: transparent;
-    }
-    button.secundario { font-size: 1rem; padding: .65rem 1.4rem; }
-    button.secundario:hover, button.devolvido:hover, button.editar:hover { background: var(--etiqueta); }
-    #vazio { color: var(--cartao-escuro); font-style: italic; }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main>
-    <header>
-      <h1>Achados e Perdidos do Bairro</h1>
-      <p class="sub">Achou algo? Registre e veja o que já foi encontrado.</p>
-    </header>
+  <a class="pular" href="#lista-titulo">Pular para a lista de achados</a>
 
-    <section aria-labelledby="titulo-registro">
+  <header class="topo">
+    <div class="topo-conteudo">
+      <p class="selo">Achados e Perdidos do Bairro</p>
+      <h1>O que o bairro achou <em>está esperando o dono.</em></h1>
+      <p class="contador" id="contador">Carregando achados…</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="painel-form" aria-labelledby="titulo-registro">
       <h2 id="titulo-registro">Registrar achado</h2>
-      <form id="form-achado">
-        <label>O que é
-          <input id="oQue" name="oQue" type="text" required autocomplete="off">
-        </label>
-        <label>Onde foi achado
-          <input id="onde" name="onde" type="text" required autocomplete="off">
-        </label>
+      <form id="form-achado" novalidate>
+        <div class="campo">
+          <label for="oQue">O que é</label>
+          <input id="oQue" name="oQue" type="text" maxlength="120" autocomplete="off"
+                 placeholder="Ex.: guarda-chuva azul" aria-describedby="erro-oQue">
+          <p class="campo-erro" id="erro-oQue" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="onde">Onde foi achado</label>
+          <input id="onde" name="onde" type="text" maxlength="120" autocomplete="off"
+                 placeholder="Ex.: banco da praça central" aria-describedby="erro-onde">
+          <p class="campo-erro" id="erro-onde" hidden></p>
+        </div>
         <div class="acoes">
-          <button id="enviar" type="submit">Registrar</button>
-          <button id="cancelar" type="button" class="secundario" hidden>Cancelar</button>
+          <button id="enviar" class="btn btn-primario" type="submit">Registrar</button>
+          <button id="cancelar" class="btn btn-secundario" type="button" hidden>Cancelar</button>
         </div>
       </form>
-      <div id="erro" role="alert" hidden></div>
+      <div id="erro" class="erro" role="alert" hidden></div>
     </section>
 
-    <section aria-labelledby="titulo-achados">
-      <h2 id="titulo-achados">Achados</h2>
-      <p id="vazio" hidden>Nenhum achado ainda.</p>
-      <ul id="lista"></ul>
+    <section class="painel-lista" aria-labelledby="lista-titulo">
+      <div class="lista-cabeca">
+        <h2 id="lista-titulo" tabindex="-1">Achados</h2>
+        <div class="busca">
+          <label class="sr" for="busca">Buscar por objeto ou local</label>
+          <input id="busca" type="search" placeholder="Buscar por objeto ou local" autocomplete="off">
+        </div>
+      </div>
+      <ul id="lista" class="lista" aria-busy="true"></ul>
+      <div id="vazio" class="vazio" hidden>
+        <svg viewBox="0 0 96 96" width="88" height="88" aria-hidden="true" focusable="false">
+          <path d="M10 48l30-28h46v56H40z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="36" cy="48" r="4.5" fill="none" stroke="currentColor" stroke-width="3"/>
+          <path d="M56 40h18M56 52h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p id="vazio-texto"></p>
+      </div>
     </section>
   </main>
+
+  <div id="avisos" class="avisos" role="status" aria-live="polite"></div>
+
+  <template id="tpl-achado">
+    <li class="achado">
+      <div class="achado-corpo">
+        <p class="achado-oque"></p>
+        <p class="achado-onde">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 21s6-5.2 6-10a6 6 0 10-12 0c0 4.8 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+          <span></span>
+        </p>
+      </div>
+      <div class="achado-acoes">
+        <button type="button" class="btn btn-icone editar">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+          Editar
+        </button>
+        <button type="button" class="btn btn-icone devolvido">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          Devolvido
+        </button>
+      </div>
+    </li>
+  </template>
 
   <script src="config.js"></script>
   <script src="app.js"></script>
