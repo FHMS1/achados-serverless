@@ -5,20 +5,28 @@ import com.amazonaws.services.lambda.runtime.RequestHandler;
 import com.amazonaws.services.lambda.runtime.events.APIGatewayV2HTTPEvent;
 import com.amazonaws.services.lambda.runtime.events.APIGatewayV2HTTPResponse;
 
-import java.util.Map;
+import java.util.Comparator;
+import java.util.List;
 
-/** Responde GET /achados (API Gateway HTTP API, payload 2.0). Por enquanto, lista vazia. */
+/** Responde GET /achados: lista em ordem de "o que". */
 public class ListarAchadosHandler
         implements RequestHandler<APIGatewayV2HTTPEvent, APIGatewayV2HTTPResponse> {
 
-    private static final String LISTA_VAZIA = "[]";
+    private final AchadoRepositorio repositorio;
+
+    public ListarAchadosHandler() {
+        this(new AchadoRepositorioDynamo());
+    }
+
+    public ListarAchadosHandler(AchadoRepositorio repositorio) {
+        this.repositorio = repositorio;
+    }
 
     @Override
     public APIGatewayV2HTTPResponse handleRequest(APIGatewayV2HTTPEvent evento, Context contexto) {
-        return APIGatewayV2HTTPResponse.builder()
-                .withStatusCode(200)
-                .withHeaders(Map.of("Content-Type", "application/json; charset=utf-8"))
-                .withBody(LISTA_VAZIA)
-                .build();
+        List<Achado> achados = repositorio.listar().stream()
+                .sorted(Comparator.comparing(Achado::oQue, String.CASE_INSENSITIVE_ORDER))
+                .toList();
+        return RespostasHttp.json(200, achados);
     }
 }

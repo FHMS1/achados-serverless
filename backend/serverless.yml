@@ -8,14 +8,45 @@ provider:
   stage: dev
   memorySize: 1024
   timeout: 15
+  environment:
+    TABELA_ACHADOS: ${self:service}-${sls:stage}-achados
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:PutItem
+            - dynamodb:Scan
+          Resource:
+            - !GetAtt AchadosTable.Arn
 
 package:
   artifact: target/achados-serverless.jar
 
 functions:
+  registrarAchado:
+    handler: br.com.achados.RegistrarAchadoHandler::handleRequest
+    events:
+      - httpApi:
+          method: POST
+          path: /achados
   listarAchados:
     handler: br.com.achados.ListarAchadosHandler::handleRequest
     events:
       - httpApi:
           method: GET
           path: /achados
+
+resources:
+  Resources:
+    AchadosTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:service}-${sls:stage}-achados
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: id
+            AttributeType: S
+        KeySchema:
+          - AttributeName: id
+            KeyType: HASH
