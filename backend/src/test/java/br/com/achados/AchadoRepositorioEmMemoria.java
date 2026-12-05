@@ -14,6 +14,11 @@ class AchadoRepositorioEmMemoria implements AchadoRepositorio {
     }
 
     @Override
+    public void apagar(String id) {
+        achados.removeIf(achado -> achado.id().equals(id));
+    }
+
+    @Override
     public List<Achado> listar() {
         return List.copyOf(achados);
     }

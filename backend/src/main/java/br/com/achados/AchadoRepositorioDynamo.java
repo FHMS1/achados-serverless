@@ -3,6 +3,7 @@ package br.com.achados;
 import software.amazon.awssdk.http.urlconnection.UrlConnectionHttpClient;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
+import software.amazon.awssdk.services.dynamodb.model.DeleteItemRequest;
 import software.amazon.awssdk.services.dynamodb.model.PutItemRequest;
 import software.amazon.awssdk.services.dynamodb.model.ScanRequest;
 
@@ -48,6 +49,14 @@ public class AchadoRepositorioDynamo implements AchadoRepositorio {
                 .forEach(item -> achados.add(new Achado(
                         item.get("id").s(), item.get("oQue").s(), item.get("onde").s())));
         return achados;
+    }
+
+    @Override
+    public void apagar(String id) {
+        cliente.deleteItem(DeleteItemRequest.builder()
+                .tableName(tabela)
+                .key(Map.of("id", texto(id)))
+                .build());
     }
 
     private static AttributeValue texto(String valor) {

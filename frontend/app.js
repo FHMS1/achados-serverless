@@ -38,7 +38,12 @@ function desenharLista(achados) {
     const onde = document.createElement("span");
     onde.className = "achado-onde";
     onde.textContent = achado.onde;
-    item.append(oQue, onde);
+    const devolvido = document.createElement("button");
+    devolvido.type = "button";
+    devolvido.className = "devolvido";
+    devolvido.textContent = "devolvido";
+    devolvido.addEventListener("click", () => devolverAchado(achado.id, devolvido));
+    item.append(oQue, onde, devolvido);
     lista.append(item);
   }
 }
@@ -78,6 +83,23 @@ async function registrarAchado(evento) {
     mostrarErro(`Não consegui registrar o achado: ${erro.message}`, erro);
   } finally {
     botao.disabled = false;
+  }
+}
+
+async function devolverAchado(id, botaoDevolvido) {
+  limparErro();
+  botaoDevolvido.disabled = true;
+  try {
+    const resposta = await fetch(`${API_URL}/achados/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    });
+    if (!resposta.ok) {
+      throw new Error(await lerErro(resposta));
+    }
+    await carregarAchados();
+  } catch (erro) {
+    botaoDevolvido.disabled = false;
+    mostrarErro(`Não consegui marcar como devolvido: ${erro.message}`, erro);
   }
 }
 

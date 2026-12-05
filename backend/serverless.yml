@@ -15,6 +15,7 @@ provider:
       allowedMethods:
         - GET
         - POST
+        - DELETE
       allowedHeaders:
         - Content-Type
   environment:
@@ -26,6 +27,7 @@ provider:
           Action:
             - dynamodb:PutItem
             - dynamodb:Scan
+            - dynamodb:DeleteItem
           Resource:
             - !GetAtt AchadosTable.Arn
 
@@ -45,6 +47,13 @@ functions:
       - httpApi:
           method: GET
           path: /achados
+
+  devolverAchado:
+    handler: br.com.achados.DevolverAchadoHandler::handleRequest
+    events:
+      - httpApi:
+          method: DELETE
+          path: /achados/{id}
 
 resources:
   Resources:

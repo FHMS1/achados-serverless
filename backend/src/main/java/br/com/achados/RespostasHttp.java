@@ -25,6 +25,10 @@ final class RespostasHttp {
         }
     }
 
+    static APIGatewayV2HTTPResponse semConteudo() {
+        return APIGatewayV2HTTPResponse.builder().withStatusCode(204).build();
+    }
+
     static APIGatewayV2HTTPResponse erro(int status, String mensagem) {
         return json(status, Map.of("erro", mensagem));
     }
