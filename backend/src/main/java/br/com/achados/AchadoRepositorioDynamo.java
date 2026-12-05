@@ -3,6 +3,7 @@ package br.com.achados;
 import software.amazon.awssdk.http.urlconnection.UrlConnectionHttpClient;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
+import software.amazon.awssdk.services.dynamodb.model.ConditionalCheckFailedException;
 import software.amazon.awssdk.services.dynamodb.model.DeleteItemRequest;
 import software.amazon.awssdk.services.dynamodb.model.PutItemRequest;
 import software.amazon.awssdk.services.dynamodb.model.ScanRequest;
@@ -34,11 +35,22 @@ public class AchadoRepositorioDynamo implements AchadoRepositorio {
     public void salvar(Achado achado) {
         cliente.putItem(PutItemRequest.builder()
                 .tableName(tabela)
-                .item(Map.of(
-                        "id", texto(achado.id()),
-                        "oQue", texto(achado.oQue()),
-                        "onde", texto(achado.onde())))
+                .item(item(achado))
                 .build());
+    }
+
+    @Override
+    public boolean substituir(Achado achado) {
+        try {
+            cliente.putItem(PutItemRequest.builder()
+                    .tableName(tabela)
+                    .item(item(achado))
+                    .conditionExpression("attribute_exists(id)")
+                    .build());
+            return true;
+        } catch (ConditionalCheckFailedException e) {
+            return false;
+        }
     }
 
     @Override
@@ -57,6 +69,13 @@ public class AchadoRepositorioDynamo implements AchadoRepositorio {
                 .tableName(tabela)
                 .key(Map.of("id", texto(id)))
                 .build());
+    }
+
+    private static Map<String, AttributeValue> item(Achado achado) {
+        return Map.of(
+                "id", texto(achado.id()),
+                "oQue", texto(achado.oQue()),
+                "onde", texto(achado.onde()));
     }
 
     private static AttributeValue texto(String valor) {

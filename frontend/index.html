@@ -116,14 +116,15 @@
     }
     .achado-oque { font-family: var(--fonte-titulo); font-size: 1.1rem; }
     .achado-onde { color: var(--tinta-suave); font-family: var(--fonte-marca); font-size: .9rem; }
-    button.devolvido {
-      justify-self: start;
-      margin-top: .4rem;
+    .acoes, .achado-acoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .achado-acoes { margin-top: .4rem; }
+    button.secundario, button.devolvido, button.editar {
       font-size: .85rem;
       padding: .3rem .8rem;
       background: transparent;
     }
-    button.devolvido:hover { background: var(--etiqueta); }
+    button.secundario { font-size: 1rem; padding: .65rem 1.4rem; }
+    button.secundario:hover, button.devolvido:hover, button.editar:hover { background: var(--etiqueta); }
     #vazio { color: var(--cartao-escuro); font-style: italic; }
   </style>
 </head>
@@ -143,7 +144,10 @@
         <label>Onde foi achado
           <input id="onde" name="onde" type="text" required autocomplete="off">
         </label>
-        <button id="enviar" type="submit">Registrar</button>
+        <div class="acoes">
+          <button id="enviar" type="submit">Registrar</button>
+          <button id="cancelar" type="button" class="secundario" hidden>Cancelar</button>
+        </div>
       </form>
       <div id="erro" role="alert" hidden></div>
     </section>

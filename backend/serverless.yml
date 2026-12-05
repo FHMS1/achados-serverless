@@ -15,6 +15,7 @@ provider:
       allowedMethods:
         - GET
         - POST
+        - PUT
         - DELETE
       allowedHeaders:
         - Content-Type
@@ -47,6 +48,13 @@ functions:
       - httpApi:
           method: GET
           path: /achados
+
+  atualizarAchado:
+    handler: br.com.achados.AtualizarAchadoHandler::handleRequest
+    events:
+      - httpApi:
+          method: PUT
+          path: /achados/{id}
 
   devolverAchado:
     handler: br.com.achados.DevolverAchadoHandler::handleRequest

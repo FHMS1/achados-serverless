@@ -14,6 +14,17 @@ class AchadoRepositorioEmMemoria implements AchadoRepositorio {
     }
 
     @Override
+    public boolean substituir(Achado achado) {
+        for (int i = 0; i < achados.size(); i++) {
+            if (achados.get(i).id().equals(achado.id())) {
+                achados.set(i, achado);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
     public void apagar(String id) {
         achados.removeIf(achado -> achado.id().equals(id));
     }

@@ -9,6 +9,9 @@ public interface AchadoRepositorio {
 
     List<Achado> listar();
 
+    /** Troca o achado de mesmo id. Devolve false, sem criar nada, se esse id não existe. */
+    boolean substituir(Achado achado);
+
     /** Apaga o achado pelo id. Se ele não existir, não faz nada. */
     void apagar(String id);
 }
