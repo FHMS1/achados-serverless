@@ -8,6 +8,15 @@ provider:
   stage: dev
   memorySize: 1024
   timeout: 15
+  httpApi:
+    cors:
+      allowedOrigins:
+        - https://achados-serverless-frontend.vercel.app
+      allowedMethods:
+        - GET
+        - POST
+      allowedHeaders:
+        - Content-Type
   environment:
     TABELA_ACHADOS: ${self:service}-${sls:stage}-achados
   iam:
