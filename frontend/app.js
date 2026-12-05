@@ -1,0 +1,85 @@
+const formulario = document.getElementById("form-achado");
+const campoOQue = document.getElementById("oQue");
+const campoOnde = document.getElementById("onde");
+const botao = document.getElementById("enviar");
+const lista = document.getElementById("lista");
+const vazio = document.getElementById("vazio");
+const caixaErro = document.getElementById("erro");
+
+function mostrarErro(mensagem, causa) {
+  console.error(mensagem, causa ?? "");
+  caixaErro.textContent = mensagem;
+  caixaErro.hidden = false;
+}
+
+function limparErro() {
+  caixaErro.textContent = "";
+  caixaErro.hidden = true;
+}
+
+async function lerErro(resposta) {
+  try {
+    const corpo = await resposta.json();
+    if (corpo && corpo.erro) return corpo.erro;
+  } catch (_) {
+    // corpo sem JSON: usa a mensagem padrão abaixo
+  }
+  return `A API respondeu ${resposta.status}`;
+}
+
+function desenharLista(achados) {
+  lista.replaceChildren();
+  vazio.hidden = achados.length > 0;
+  for (const achado of achados) {
+    const item = document.createElement("li");
+    const oQue = document.createElement("span");
+    oQue.className = "achado-oque";
+    oQue.textContent = achado.oQue;
+    const onde = document.createElement("span");
+    onde.className = "achado-onde";
+    onde.textContent = achado.onde;
+    item.append(oQue, onde);
+    lista.append(item);
+  }
+}
+
+async function carregarAchados() {
+  try {
+    const resposta = await fetch(`${API_URL}/achados`);
+    if (!resposta.ok) {
+      throw new Error(await lerErro(resposta));
+    }
+    desenharLista(await resposta.json());
+  } catch (erro) {
+    mostrarErro(`Não consegui carregar os achados: ${erro.message}`, erro);
+  }
+}
+
+async function registrarAchado(evento) {
+  evento.preventDefault();
+  limparErro();
+  botao.disabled = true;
+  try {
+    const resposta = await fetch(`${API_URL}/achados`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        oQue: campoOQue.value,
+        onde: campoOnde.value,
+      }),
+    });
+    if (!resposta.ok) {
+      throw new Error(await lerErro(resposta));
+    }
+    formulario.reset();
+    campoOQue.focus();
+    await carregarAchados();
+  } catch (erro) {
+    mostrarErro(`Não consegui registrar o achado: ${erro.message}`, erro);
+  } finally {
+    botao.disabled = false;
+  }
+}
+
+formulario.addEventListener("submit", registrarAchado);
+carregarAchados();

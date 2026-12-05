@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Achados e Perdidos do Bairro</title>
+  <style>
+    :root {
+      --fundo: #1f2a44;
+      --cartao: #f6f1e4;
+      --cartao-escuro: #e9e1cb;
+      --tinta: #1b1b1b;
+      --tinta-suave: #5c5a52;
+      --etiqueta: #f2b705;
+      --etiqueta-hover: #d99f00;
+      --furo: #1f2a44;
+      --erro-fundo: #fde4e1;
+      --erro-borda: #c0392b;
+      --fonte-titulo: "Arial Black", "Helvetica Neue", Impact, sans-serif;
+      --fonte-texto: "Helvetica Neue", Arial, sans-serif;
+      --fonte-marca: "Courier New", Courier, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--fundo);
+      color: var(--tinta);
+      font-family: var(--fonte-texto);
+      line-height: 1.5;
+    }
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 4rem;
+    }
+    h1 {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(2.2rem, 1.2rem + 5vw, 4rem);
+      line-height: .98;
+      margin: 0 0 .5rem;
+      color: var(--etiqueta);
+      text-transform: uppercase;
+    }
+    .sub { margin: 0 0 2.5rem; color: var(--cartao-escuro); }
+    h2 {
+      font-family: var(--fonte-marca);
+      font-size: .85rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 .75rem;
+      color: var(--cartao-escuro);
+    }
+    form {
+      position: relative;
+      background: var(--cartao);
+      padding: 1.5rem 1.25rem 1.5rem 3rem;
+      margin-bottom: 1rem;
+      display: grid;
+      gap: 1rem;
+      border-radius: .25rem .25rem .25rem 1.25rem;
+      box-shadow: 0 .5rem 0 rgba(0, 0, 0, .25);
+    }
+    form::before {
+      content: "";
+      position: absolute;
+      left: 1rem;
+      top: 1.25rem;
+      width: .9rem;
+      height: .9rem;
+      border-radius: 50%;
+      background: var(--furo);
+    }
+    label { display: grid; gap: .3rem; font-size: .85rem; color: var(--tinta-suave); }
+    input {
+      font: inherit;
+      font-size: 1rem;
+      color: var(--tinta);
+      background: #fff;
+      border: 2px solid var(--tinta);
+      padding: .6rem .7rem;
+    }
+    input:focus-visible, button:focus-visible {
+      outline: 3px solid var(--etiqueta);
+      outline-offset: 2px;
+    }
+    button {
+      font: inherit;
+      font-weight: 700;
+      justify-self: start;
+      color: var(--tinta);
+      background: var(--etiqueta);
+      border: 2px solid var(--tinta);
+      padding: .65rem 1.4rem;
+      cursor: pointer;
+      transition: background-color 150ms, transform 150ms;
+    }
+    button:hover { background: var(--etiqueta-hover); }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: .6; cursor: progress; }
+    #erro {
+      background: var(--erro-fundo);
+      border: 2px solid var(--erro-borda);
+      border-left-width: .5rem;
+      padding: .75rem 1rem;
+      margin: 0 0 2rem;
+      overflow-wrap: anywhere;
+    }
+    #erro[hidden], #vazio[hidden] { display: none; }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+    li {
+      display: grid;
+      gap: .1rem;
+      background: var(--cartao);
+      padding: .8rem 1rem .8rem 1.25rem;
+      border-left: .6rem solid var(--etiqueta);
+    }
+    .achado-oque { font-family: var(--fonte-titulo); font-size: 1.1rem; }
+    .achado-onde { color: var(--tinta-suave); font-family: var(--fonte-marca); font-size: .9rem; }
+    #vazio { color: var(--cartao-escuro); font-style: italic; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Achados e Perdidos do Bairro</h1>
+      <p class="sub">Achou algo? Registre e veja o que já foi encontrado.</p>
+    </header>
+
+    <section aria-labelledby="titulo-registro">
+      <h2 id="titulo-registro">Registrar achado</h2>
+      <form id="form-achado">
+        <label>O que é
+          <input id="oQue" name="oQue" type="text" required autocomplete="off">
+        </label>
+        <label>Onde foi achado
+          <input id="onde" name="onde" type="text" required autocomplete="off">
+        </label>
+        <button id="enviar" type="submit">Registrar</button>
+      </form>
+      <div id="erro" role="alert" hidden></div>
+    </section>
+
+    <section aria-labelledby="titulo-achados">
+      <h2 id="titulo-achados">Achados</h2>
+      <p id="vazio" hidden>Nenhum achado ainda.</p>
+      <ul id="lista"></ul>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
