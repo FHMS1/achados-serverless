@@ -1,0 +1,50 @@
+name: Deploy backend
+
+on:
+  push:
+    branches: [main]   # publica a cada push na main
+  workflow_dispatch:   # permite rodar manualmente pela aba Actions
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      # 1. Baixa o código do repositório
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 2. Instala o Java 21 (Temurin) e guarda o cache do Maven
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # 3. Roda os testes: se falhar, a esteira para aqui
+      - name: Test
+        run: ./mvnw -B test
+
+      # 4. Gera o jar (target/achados-serverless.jar); os testes já rodaram
+      - name: Package
+        run: ./mvnw -B package -DskipTests
+
+      # 5. Instala o Node 22 e o Serverless Framework v3
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Serverless v3
+        run: npm install -g serverless@3
+
+      # 6 e 7. Entra na AWS com os Secrets (região us-east-1) e publica no stage dev
+      - name: Deploy
+        run: serverless deploy --stage dev
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: us-east-1

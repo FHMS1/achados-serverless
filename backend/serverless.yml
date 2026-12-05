@@ -1,0 +1,21 @@
+service: achados-serverless
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: java21
+  region: us-east-1
+  stage: dev
+  memorySize: 1024
+  timeout: 15
+
+package:
+  artifact: target/achados-serverless.jar
+
+functions:
+  listarAchados:
+    handler: br.com.achados.ListarAchadosHandler::handleRequest
+    events:
+      - httpApi:
+          method: GET
+          path: /achados
